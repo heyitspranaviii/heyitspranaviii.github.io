@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anjali.</title>
+<meta name="description" content="Anjali's little corner of the internet: projects, research and a few other things.">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1A2E;--sky:#A9B8FF;--lemon:#FFE45C;--mint:#7BE0B5;--pink:#FF9EC7;--tang:#FF8A3D;--paper:#FFFDF6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;background:radial-gradient(rgba(27,26,46,.16) 1.4px,transparent 1.8px) 0 0/22px 22px,var(--sky)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hw{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600}
+.menu{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:var(--paper);border-bottom:2.5px solid var(--ink)}
+.menu b{font-size:1.4rem;font-weight:800;text-decoration:none;letter-spacing:-.02em}
+.menu nav{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{text-decoration:none;font-weight:600;padding:5px 14px;border:2px solid transparent;border-radius:999px}
+.menu a:hover{border-color:var(--ink)}
+.menu a[aria-current]{background:var(--ink);color:var(--paper)}
+.page{max-width:1020px;margin:0 auto;padding:44px 22px 80px}
+.js .page{display:none}.js .page.on{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.win{background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:2.5px solid var(--ink);background:var(--lemon);font-weight:600;font-size:.9rem}
+.bar i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--pink)}.bar i+i{background:var(--mint)}.bar i+i+i{background:#fff}
+.bar span{margin-left:8px}
+.bar button{margin-left:auto;font:inherit;font-weight:600;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 10px;cursor:pointer}
+.bar button:hover{background:var(--ink);color:#fff}
+.in{padding:34px 34px 38px}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);line-height:.95;letter-spacing:-.04em;font-weight:800;margin:0 0 16px}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--pink) 58%)}
+h2{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em;margin:0 0 6px;font-weight:800;line-height:1}
+h3{margin:0 0 4px;font-size:1.25rem;font-weight:800}
+p{margin:0 0 12px;max-width:36em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{font:inherit;font-weight:600;text-decoration:none;padding:10px 20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--tang);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.alt{background:#fff}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:26px}
+.sticky{background:var(--lemon);border:2.5px solid var(--ink);padding:18px 18px 16px;transform:rotate(2deg);box-shadow:5px 5px 0 var(--ink)}
+.sticky small{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.sticky .hw{font-size:1.75rem;line-height:1.05;margin:4px 0 10px}
+.trk{display:flex;gap:0;margin:8px 0 0;font-size:.72rem;font-weight:600}
+.trk span{flex:1;text-align:center;padding:3px 0;border:2px solid var(--ink);margin-left:-2px;background:#fff}
+.trk span:first-child{margin-left:0;border-radius:8px 0 0 8px}.trk span:last-child{border-radius:0 8px 8px 0}
+.trk .on{background:var(--ink);color:#fff}.trk .done{background:var(--mint)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.cat{border:2.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--c)}
+.cat p{margin:0;font-size:.98rem}
+.pile{display:flex;flex-wrap:wrap;justify-content:center;padding:34px 0 10px}
+.folder{position:relative;width:215px;height:152px;margin:8px -9px;padding:30px 16px 12px;text-align:left;font:inherit;color:inherit;background:var(--c);border:2.5px solid var(--ink);border-radius:6px 14px 14px 14px;box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r,0deg));cursor:pointer;transition:transform .2s}
+.folder::before{content:"";position:absolute;top:-17px;left:-2.5px;width:92px;height:17px;background:var(--c);border:2.5px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}
+.folder:hover,.folder:focus-visible{transform:translateY(-14px) rotate(0) scale(1.04);z-index:4}
+.folder b{display:block;font-size:1.2rem;line-height:1.1;letter-spacing:-.01em}
+.folder small{display:block;margin-top:6px;font-size:.84rem;line-height:1.3}
+.folder .hw{position:absolute;right:12px;bottom:6px;font-size:1.05rem}
+.desk{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start;padding:34px}
+.id{background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-3deg);overflow:hidden}
+.id::before{content:"";display:block;width:54px;height:10px;margin:10px auto 0;border:2.5px solid var(--ink);border-radius:6px;background:var(--sky)}
+.id .pic{margin:14px auto 8px;width:92px;height:92px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pink);display:grid;place-items:center;font-size:2.2rem;font-weight:800}
+.id div{padding:0 16px 14px;text-align:center}.id b{font-size:1.3rem}.id small{display:block;line-height:1.3}
+.id .bc{height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px);border-top:2.5px solid var(--ink)}
+.nb{background:#fff;border:2.5px solid var(--ink);border-radius:6px 14px 14px 6px;box-shadow:6px 6px 0 var(--ink);padding:20px 26px 20px 52px;position:relative;background-image:linear-gradient(transparent 31px,rgba(80,110,255,.3) 32px);background-size:100% 32px}
+.nb::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--pink)}
+.nb p{font-size:1.65rem;line-height:32px;margin:0;max-width:none}
+.big{display:block;width:fit-content;font-size:clamp(1.3rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em;text-decoration:none;background:var(--c);border:2.5px solid var(--ink);border-radius:14px;padding:6px 18px;margin:0 0 16px;box-shadow:4px 4px 0 var(--ink);word-break:break-all;transition:transform .12s}
+.big:hover{transform:rotate(-1.5deg) translateY(-3px)}
+#m{position:fixed;inset:0;z-index:30;background:rgba(27,26,46,.55);display:grid;place-items:center;padding:16px}
+#m[hidden]{display:none}
+#m .win{width:min(680px,100%);max-height:92vh;display:flex;flex-direction:column}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0;border-bottom:2.5px solid var(--ink);background:var(--sky)}
+.tabs button{font:inherit;font-weight:600;font-size:.92rem;padding:6px 14px;border:2.5px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:#fff;cursor:pointer;margin-bottom:-2.5px}
+.tabs button[aria-selected=true]{background:var(--paper);padding-bottom:9px}
+#pn{padding:24px 28px 28px;overflow:auto;min-height:220px}
+#pn p{font-size:1.05rem}
+#pn svg{width:100%;max-width:420px;display:block;margin:6px 0 12px}
+.rl{display:block;margin:10px 0 0;padding:6px 10px;text-align:center;line-height:1.25;background:var(--lemon);border-block:2px solid var(--ink);font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.rl em{display:block;font-style:normal;font-weight:600;font-size:.7rem;opacity:.8}
+.rl+.rl{background:var(--mint);margin-top:0;border-top:0}
+.cap{font-size:1.5rem;margin:0 0 10px;display:block;transform:rotate(-2deg)}
+.lap{position:relative;background:#2B2D4A;border:2.5px solid var(--ink);border-radius:14px 14px 4px 4px;box-shadow:6px 6px 0 var(--ink);padding:26px 18px 30px;min-height:240px;display:flex;flex-wrap:wrap;gap:14px 10px;align-content:center;justify-content:center;margin-bottom:34px}
+.lap::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-20px;height:16px;background:#C9CCE8;border:2.5px solid var(--ink);border-radius:0 0 16px 16px}
+.stk{font-weight:800;font-size:.98rem;padding:6px 14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--c);transform:rotate(var(--r,0deg));box-shadow:2px 2px 0 rgba(0,0,0,.4);transition:transform .15s;cursor:default}
+.stk.sq{border-radius:7px}
+.stk:hover{transform:rotate(0) scale(1.14)}
+.ints{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.c3{position:relative;background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:20px 16px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r,0deg))}
+.c3::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:18px;margin-left:-29px;background:rgba(255,228,92,.85);border:1.5px solid rgba(27,26,46,.3);transform:rotate(-3deg)}
+.c3 svg{width:46px;height:46px;display:block;margin-bottom:6px}
+.c3 p{margin:0;font-size:.95rem;line-height:1.4}
+@media(max-width:780px){.ints{grid-template-columns:1fr}}
+@media(max-width:780px){
+ .row,.cats,.desk{grid-template-columns:1fr}.in{padding:24px 20px}.desk{padding:24px 20px}.id{max-width:260px;margin:0 auto}
+ .folder{width:44vw;min-width:150px;height:140px;margin:10px -4px}.menu{padding:10px 14px}.nb p{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}.folder,.btn,.big{transition:none}}
+</style>
+</head>
+<body>
+<header class="menu"><b>anjali.</b>
+ <nav aria-label="Pages"><a href="#/home">home</a><a href="#/projects">projects</a><a href="#/about">about</a><a href="#/contact">contact</a></nav></header>
+
+<main>
+<section class="page on" id="home" aria-label="home">
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>hello.txt</span></div>
+  <div class="in">
+   <h1>hi, i'm <em>anjali</em>.<br>welcome in.</h1>
+   <p>This is where i keep the things i've built, broken and been curious about. Pull open a folder, poke around, stay a while.</p>
+   <div class="btns"><a class="btn" href="#/projects">open the folders</a><a class="btn alt" href="#/about">meet me</a></div>
+   <div class="row">
+    <div class="cats" style="grid-template-columns:1fr;margin:0">
+     <div class="cat" style="--c:var(--mint)"><h3>ml &amp; graphs</h3><p>Models that learn from messy, connected data, and what happens when someone attacks them.</p></div>
+     <div class="cat" style="--c:var(--pink)"><h3>systems &amp; backend</h3><p>The plumbing: search, routing, simulators, backups, and who gets access to what.</p></div>
+    </div>
+    <div class="sticky"><small>now building</small><div class="hw">HELIX: backups you can actually restore</div>
+     <div class="trk"><span class="done">idea</span><span class="on">building</span><span>testing</span><span>done</span></div>
+     <p class="sm" style="margin:12px 0 0;font-size:.9rem">also: temporal GNNs under attack, compilers, faster LLM inference.</p></div>
+   </div>
+  </div></div>
+</section>
+
+<section class="page" id="projects" aria-label="projects">
+ <h2>the folders</h2>
+ <p>Click any folder to open it in the studio.</p>
+ <div class="pile">
+  <button class="folder" data-k="helix" style="--c:#FFC9A8;--r:3deg"><b>HELIX</b><small>backups you can actually restore</small><span class="hw">systems · building</span></button>
+  <button class="folder" data-k="gitrag" style="--c:var(--mint);--r:-4deg"><b>GitRAG</b><small>chat with any repo, offline</small><span class="hw">systems</span></button>
+  <button class="folder" data-k="fraud" style="--c:var(--pink);--r:3deg"><b>fraud rings</b><small>catching laundering loops early</small><span class="hw">ml &amp; graphs</span></button>
+  <button class="folder" data-k="ride" style="--c:var(--lemon);--r:-2deg"><b>Ride-Dispatch</b><small>greedy vs Hungarian matching</small><span class="hw">systems</span></button>
+  <button class="folder" data-k="hanze" style="--c:var(--tang);--r:4deg"><b>who's the admin?</b><small>decentralized user management, Hanze</small><span class="hw">research</span></button>
+  <button class="folder" data-k="recsys" style="--c:#C9B6FF;--r:-3deg"><b>RecSys Auditor</b><small>poisoning recommenders on purpose</small><span class="hw">ml &amp; graphs</span></button>
+  <button class="folder" data-k="chiller" style="--c:#9FD8FF;--r:2deg"><b>self-diagnosing chiller</b><small>patent filed</small><span class="hw">research</span></button>
+ </div>
+</section>
+
+<section class="page" id="about" aria-label="about">
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>on my desk</span></div>
+  <div class="desk">
+   <div class="id"><div class="pic">A</div><div><b>Anjali Pranav</b><small>b.tech, data science &amp; engineering</small><small>MIT Manipal '28</small></div><span class="rl">General Secretary<em>ACM Manipal</em></span><span class="rl">Head of Events<em>Goonj</em></span><div class="bc"></div></div>
+   <div>
+    <span class="cap hw">my laptop lid, aka the stack</span>
+    <div class="lap">
+     <span class="stk" style="--c:var(--lemon);--r:-4deg;font-size:1.3rem">Python</span>
+     <span class="stk sq" style="--c:var(--lemon);--r:5deg">C</span>
+     <span class="stk" style="--c:var(--lemon);--r:-2deg;font-size:1.15rem">C++</span>
+     <span class="stk sq" style="--c:var(--lemon);--r:3deg">SQL</span>
+     <span class="stk" style="--c:var(--lemon);--r:-3deg">JavaScript</span>
+     <span class="stk" style="--c:var(--mint);--r:4deg;font-size:1.2rem">PyTorch</span>
+     <span class="stk sq" style="--c:var(--mint);--r:-3deg">scikit-learn</span>
+     <span class="stk" style="--c:var(--pink);--r:-4deg;font-size:1.15rem">LangChain</span>
+     <span class="stk sq" style="--c:var(--pink);--r:3deg">Groq Llama 3</span>
+     <span class="stk" style="--c:var(--pink);--r:-2deg">Gemini 2.0</span>
+     <span class="stk sq" style="--c:var(--pink);--r:5deg">GPT-4o</span>
+     <span class="stk" style="--c:var(--pink);--r:-5deg">ChromaDB</span>
+     <span class="stk sq" style="--c:var(--sky);--r:3deg;font-size:1.15rem">FastAPI</span>
+     <span class="stk" style="--c:var(--sky);--r:-3deg">MySQL</span>
+     <span class="stk sq" style="--c:var(--sky);--r:4deg">Redis</span>
+     <span class="stk" style="--c:var(--tang);--r:-4deg">Docker</span>
+     <span class="stk sq" style="--c:var(--tang);--r:2deg">Git</span>
+     <span class="stk" style="--c:var(--tang);--r:-2deg">Linux</span>
+     <span class="stk sq" style="--c:var(--tang);--r:4deg">CMake</span>
+     <span class="stk" style="--c:var(--tang);--r:-1deg">Power BI</span>
+    </div>
+    <div class="ints">
+     <div class="c3" style="--r:-2deg"><svg viewBox="0 0 46 46" fill="none" stroke="#1B1A2E" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="36" height="9" rx="2" fill="#7BE0B5"/><rect x="5" y="18" width="36" height="9" rx="2" fill="#FFE45C"/><rect x="5" y="30" width="36" height="9" rx="2" fill="#FF9EC7"/></svg><h3>systems</h3><p>How a machine really runs your code: processes, memory and the OS underneath.</p></div>
+     <div class="c3" style="--r:1.5deg"><svg viewBox="0 0 46 46" fill="none" stroke="#1B1A2E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 12L36 20M10 12L18 36M36 20L18 36"/><circle cx="10" cy="12" r="6" fill="#FFE45C"/><circle cx="36" cy="20" r="6" fill="#FF9EC7"/><circle cx="18" cy="36" r="6" fill="#7BE0B5"/></svg><h3>ai &amp; ml</h3><p>How models learn, where they break, and how to put them to work, from classic ML to LLM pipelines.</p></div>
+     <div class="c3" style="--r:-1deg"><svg viewBox="0 0 46 46" fill="none" stroke="#1B1A2E" stroke-width="2.5" aria-hidden="true"><rect x="6" y="6" width="34" height="14" rx="3" fill="#A9B8FF"/><rect x="6" y="26" width="34" height="14" rx="3" fill="#FF8A3D"/><circle cx="14" cy="13" r="2" fill="#1B1A2E"/><circle cx="14" cy="33" r="2" fill="#1B1A2E"/></svg><h3>backend &amp; distributed</h3><p>APIs, queues and storage that keep working when parts of them fail.</p></div>
+    </div>
+   </div>
+  </div></div>
+</section>
+
+<section class="page" id="contact" aria-label="contact">
+ <h2>say hi</h2>
+ <p>Internships, research ideas, or just a good paper to read: i'd love to hear it.</p>
+ <div style="margin-top:26px">
+  <a class="big" style="--c:var(--lemon)" href="mailto:anjalipranav231@gmail.com">anjalipranav231@gmail.com</a>
+  <a class="big" style="--c:var(--mint)" href="https://github.com/heyitspranaviii">github</a>
+  <a class="big" style="--c:var(--pink)" href="https://linkedin.com/in/anjali-pranav-3721a7248">linkedin</a>
+ </div>
+</section>
+</main>
+
+<div id="m" hidden role="dialog" aria-modal="true" aria-label="project studio">
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span id="tt">project studio</span><button id="cl">close</button></div>
+  <div class="tabs" role="tablist" id="tb"></div><div id="pn"></div></div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),P=[...document.querySelectorAll('.page')],A=[...document.querySelectorAll('.menu a')];
+function go(){const h=location.hash.replace('#/','')||'home',i=Math.max(0,P.findIndex(p=>p.id===h));
+ P.forEach((p,k)=>p.classList.toggle('on',k===i));A.forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+
+// TODO: point each project at its own repo (u)
+const U='https://github.com/heyitspranaviii',T=['the idea','details','result','status'];
+const hz='<svg viewBox="0 0 380 130" role="img" aria-label="One central admin crossed out, versus each organization with its own admin" fill="none" stroke="#1B1A2E" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="20" r="12"/><path d="M50 32L20 100M50 32V100M50 32L80 100"/><circle cx="20" cy="108" r="6"/><circle cx="50" cy="108" r="6"/><circle cx="80" cy="108" r="6"/><path d="M8 6L98 124M98 6L8 124" stroke="#E5484D" stroke-width="4"/><path d="M128 6V124" stroke-dasharray="2 8"/><rect x="150" y="24" width="68" height="84" rx="8"/><rect x="232" y="24" width="68" height="84" rx="8"/><rect x="314" y="24" width="58" height="84" rx="8"/><g fill="#FFE45C"><circle cx="184" cy="46" r="9"/><circle cx="266" cy="46" r="9"/><circle cx="343" cy="46" r="9"/></g><g fill="#fff"><circle cx="168" cy="84" r="6"/><circle cx="200" cy="84" r="6"/><circle cx="250" cy="84" r="6"/><circle cx="282" cy="84" r="6"/><circle cx="333" cy="84" r="6"/></g></svg>';
+const D={
+ helix:{n:'HELIX',i:'A backup folder is not a recovery strategy. What would it take to get your data back quickly, and be sure it is the right data?',d:'You register a data source and pick a backup policy. HELIX is built to schedule the backups, chunk and fingerprint the content, store only the new chunks, and record a manifest for every recovery point. Background checks keep verifying that stored chunks are still readable and still match their hashes.',r:'The goal is restores you can trust: choose a recovery point, rebuild the files, and verify the result. A language-model assistant can help explain what is recoverable, but the backup engine enforces the rules and does the restoring.',s:1,w:'building it now.'},
+ gitrag:{n:'GitRAG',i:'Ask questions about any codebase, fully offline. Nothing leaves your laptop.',d:'Code is split along its syntax tree (tree-sitter, 11 languages), searched by ChromaDB and BM25 together, then reranked by a cross-encoder. The whole thing is a swappable microkernel with plugins, written in Python and FastAPI and packed up in Docker.',r:'Semgrep runs over whatever gets retrieved and flags things like SQL injection and hardcoded secrets along the way.',s:3,w:'finished and dockerized.',u:U},
+ ride:{n:'Ride-Dispatch',i:'Two ways to match riders with drivers in a made-up city: greedy nearest-neighbour, or the optimal Hungarian method.',d:'A discrete-event simulator in C++ with Dijkstra and A* routing, running on a synthetic grid or a real OpenStreetMap network. It comes with a custom test framework and 19 unit tests.',r:'With identical demand, Hungarian matching cut average rider wait by 44–48% and completed about 35% more trips.',s:3,w:'finished.',u:U},
+ recsys:{n:'RecSys Auditor',i:'Poison a recommender on purpose and see which kind breaks first.',d:'Three recommenders (content-based, SVD collaborative filtering, Markov sequence) trained on 78K+ tracks and 967 Spotify playlists, plus an attack suite with injection, transfer between models, and a 2–80% robustness sweep.',r:'Sequence models flipped their top 10 at 20% injection. The other two never crossed the drift threshold, even at 80%. An IsolationForest defence trained with no attack labels caught 64% of held-out attack sessions.',s:3,w:'finished.',u:U},
+ fraud:{n:'fraud rings',i:'Laundering rarely looks odd one payment at a time. It shows up as a ring, so can a model spot one while it is still forming?',d:'A self-supervised graph model for directed, time-ordered payment flows with very few labels. Its contrastive views keep the money-flow backbone and resample only the surroundings, feeding a directed temporal GNN encoder. It is judged on top-K recall and lead time against rule-based and GNN baselines. Advisor: Dr. Nisha P. Shetty.',r:'Next up: banks cannot share data, so i am extending it to federated learning that predicts when a cycle closes, tested on AMLworld, AMLSim, Elliptic, Elliptic2 and DGraph.',s:1,w:'in progress at MIT Manipal since Jul 2026.'},
+ hanze:{n:'who is the admin?',i:'Most platforms have one administrator controlling everyone. What if the users are companies, and each one should run itself?',d:'The goal is a decentralized user management system where each organization has its own administrator, who manages members and decides who can reach what. No central admin sits above them. I am part of a remote research team at Hanze University of Applied Sciences in the Netherlands.',r:'My part is working out what features company managers need, making sure the server supports them, building the web pages they would use, then testing it and writing the documentation.',s:1,w:'ongoing since Nov 2026.',v:1},
+ chiller:{n:'self-diagnosing chiller',i:'A chiller that cools and desalinates can fail in many ways. What if it could name its own fault?',d:'ML reads multi-parameter sensor data (temperatures, pressures, tank levels, flow rates), validates the readings, classifies the fault, and double-checks uncertain predictions before triggering any protective action.',r:'The old limit-based interlocks stay in place as a fallback.',s:2,w:'patent filed, approval pending.',L:['idea','built','filed','approved']}
+};
+const M=$('m'),tb=$('tb'),pn=$('pn');let cur,back;
+function show(k,t){const o=D[cur=k];
+ tb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===t));
+ const L=o.L||['idea','building','testing','done'];
+ pn.innerHTML=[ (o.v?hz:'')+'<p>'+o.i+'</p>','<p>'+o.d+'</p>','<p>'+o.r+'</p>',
+  '<div class="trk">'+L.map((x,j)=>`<span class="${j<o.s?'done':j===o.s?'on':''}">${x}</span>`).join('')+'</div><p style="margin-top:14px">'+o.w+'</p>'+(o.u?`<p><a href="${o.u}">see the code →</a></p>`:'')][t]}
+function open(k,from){back=from;$('tt').textContent='project studio / '+D[k].n;
+ tb.innerHTML=T.map((x,j)=>`<button role="tab" data-t="${j}">${x}</button>`).join('');
+ cur=k;show(k,0);M.hidden=false;$('cl').focus()}
+function shut(){M.hidden=true;if(back)back.focus()}
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(cur,+b.dataset.t)});
+document.querySelectorAll('.folder').forEach(f=>f.addEventListener('click',()=>open(f.dataset.k,f)));
+$('cl').addEventListener('click',shut);M.addEventListener('click',e=>{if(e.target===M)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)shut()});
+})();
+</script>
+</body>
+</html>
